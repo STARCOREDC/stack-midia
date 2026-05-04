@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(apt-get install:*)",
+      "Bash(sshpass:*)",
+      "Bash(mkdir -p /opt/sonarr)",
+      "Bash(curl -sL \"https://services.sonarr.tv/v1/download/main/latest?version=4&os=linux&arch=x64\" -o /tmp/sonarr.tar.gz)",
+      "Bash(tar -xzf /tmp/sonarr.tar.gz -C /opt/sonarr --strip-components=1)",
+      "Bash(chown -R media:media /opt/sonarr)",
+      "Bash(mkdir -p /opt/prowlarr)",
+      "Bash(curl -sL \"https://prowlarr.servarr.com/v1/update/master/updatefile?os=linux&runtime=netcore&arch=x64\" -o /tmp/prowlarr.tar.gz)",
+      "Bash(tar -xzf /tmp/prowlarr.tar.gz -C /opt/prowlarr --strip-components=1)",
+      "Bash(chown -R media:media /opt/prowlarr)",
+      "Bash(python3 -m venv /opt/flaresolverr /opt/flaresolverr/bin/pip install --quiet flaresolverr)",
+      "Bash(chown -R media:media /opt/STACK-MIDIA/config /opt/radarr /opt/sonarr /opt/prowlarr /opt/flaresolverr)",
+      "Read(//opt/sonarr/**)",
+      "Bash(systemctl daemon-reload:*)",
+      "Bash(systemctl enable:*)",
+      "Bash(echo \"enabled: $?\")",
+      "Bash(systemctl start:*)",
+      "Bash(journalctl:*)",
+      "Bash(systemctl restart:*)",
+      "Bash(systemctl status:*)",
+      "Bash(sqlite3:*)",
+      "Bash(systemctl stop:*)",
+      "Bash(python3:*)",
+      "Bash(ping -c 2 10.0.1.34)"
+    ]
+  }
+}
